@@ -3,8 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- ①改標題 -->
-<title>工具名稱</title>
+<!-- ①改標題：格式固定「工具名稱｜急診臨床小工具」，只換前半段 -->
+<title>工具名稱｜急診臨床小工具</title>
+<!-- 全站規範（新工具不要改）：分頁顏色與首頁一致 -->
+<meta name="theme-color" content="#16395b">
+<!-- 全站規範：favicon 深藍圓角方塊＋#38bdf8 字，data-URI 內嵌（不要改成 /favicon 路徑，備援網址會 404）。
+     只換 %3E?%3C 中間的「?」成工具代號：三個英文字母 font-size='12'、兩個字母 '15'、單一中文字 '18'；
+     中文字要 percent-encode（例：「算」= %E7%AE%97）。 -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316395b'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='%2338bdf8' font-family='sans-serif'%3E?%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --navy:#16395b; --navy2:#1e4d77; --teal:#0e7490; --teal-l:#e0f2fe;
@@ -13,22 +19,38 @@
   *{box-sizing:border-box;}
   body{margin:0; background:var(--bg); color:var(--ink); line-height:1.7; font-size:16px;
     font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Segoe UI",sans-serif;}
-  header{background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff;
-    padding:28px 20px 22px; text-align:center;}
-  header h1{font-size:1.4rem; margin:0 0 6px; font-weight:700;}
-  header .sub{color:#cfe3f4; font-size:.9rem;}
+  /* ===== 全站規範（新工具不要改）：頁首、回首頁連結、字級、段落行長 =====
+     深藍漸層頁首不黏頂、靠左；.site-hdr-inner 的 max-width/padding 要和 .wrap 一致，左緣才會對齊 */
+  .site-hdr{background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff; padding:6px 0 16px;}
+  .site-hdr-inner{max-width:760px; margin:0 auto; padding:0 20px; text-align:left;}
+  .back-home{display:inline-flex; align-items:center; min-height:44px; color:#bae6fd; font-size:.875rem; text-decoration:none;}
+  .back-home:hover{text-decoration:underline;}
+  .back-home:focus-visible{outline:2px solid #7dd3fc; outline-offset:2px; border-radius:4px;}
+  .site-hdr h1{margin:0; font-size:1.5rem; line-height:1.35; font-weight:700; color:#fff;}
+  .site-hdr .sub{margin:4px 0 0; color:#cfe3f4; font-size:.9rem;}
+  @media(max-width:680px){.site-hdr h1{font-size:1.25rem;}}
+  /* 桌機閱讀：說明段落與條列限制行長（表格內不限） */
+  p:not(td p,th p), li:not(td li,th li){max-width:42em;}
+  /* 頁尾回首頁連結（淺色底，用 teal 字） */
+  .foot-nav{max-width:760px; margin:0 auto 40px; padding:0 20px;}
+  .foot-nav .back-home{color:var(--teal);}
+  /* ===== 全站規範結束 ===== */
   .wrap{max-width:760px; margin:0 auto; padding:20px;}
   .panel{background:#fff; border:1px solid var(--line); border-radius:10px;
     padding:16px 20px; margin:14px 0; box-shadow:0 1px 3px rgba(0,0,0,.05);}
-  .disc{max-width:760px; margin:10px auto 40px; padding:12px 18px; font-size:.8rem;
+  .disc{max-width:760px; margin:10px auto 4px; padding:12px 18px; font-size:.8rem;
     color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:10px;}
 </style>
 </head>
 <body>
-<header>
-  <!-- ①改標題與副標 -->
-  <h1>工具名稱</h1>
-  <div class="sub">一句話說明這個工具做什麼</div>
+<header class="site-hdr">
+  <div class="site-hdr-inner">
+    <!-- 全站規範（新工具不要改）：回首頁連結固定在頁首第一行左上，文字固定「← 急診臨床小工具」 -->
+    <a class="back-home" id="back-home" href="../">← 急診臨床小工具</a>
+    <!-- ①改標題與副標 -->
+    <h1>工具名稱</h1>
+    <p class="sub">一句話說明這個工具做什麼</p>
+  </div>
 </header>
 <div class="wrap">
   <div class="panel">
@@ -41,6 +63,11 @@
   ⚠️ <b>免責：</b>本工具僅供臨床決策輔助參考，不取代臨床判斷、官方仿單與最新指引，
   使用前請自行核對原始資料來源。（資料校對：YYYY-MM-DD）
 </div>
+<!-- 全站規範（新工具不要改）：頁尾同一個回首頁連結 -->
+<div class="foot-nav"><a class="back-home" href="../">← 急診臨床小工具</a></div>
+<!-- 全站規範（新工具不要改）：工具掛在 er.kiwi-ai.uk/<repo>/，"../" 回首頁；
+     備援網址 xyzkiwi.github.io/<repo>/ 的 "../" 會落到 github.io 根目錄，所以改寫成 /ed-tools/ -->
+<script>if(location.hostname.endsWith('github.io'))document.querySelectorAll('a.back-home').forEach(function(a){a.href='/ed-tools/';});</script>
 <!-- ④若有藥物/代碼等資料，建議放獨立 data.js 方便校對與更新 -->
 </body>
 </html>
